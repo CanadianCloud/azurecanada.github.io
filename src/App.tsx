@@ -8,7 +8,7 @@ const cloudPhoto = '/photos/session.jpg';
 import cloudSummit from './assets/Partners/cloud-summit.svg';
 import cpca from './assets/Partners/cpca.svg';
 const luma='https://luma.com/msazure';
-const whatsapp='https://chat.whatsapp.com/FFPhs2h03mM0E3dsnIiQSh';
+const whatsapp='/whatsapp.html';
 const sponsors=Object.entries(import.meta.glob('./assets/Sponsors/*.png',{eager:true,import:'default'}) as Record<string,string>).sort(([a],[b])=>a.localeCompare(b));
 type Meetup={id:string;name:string;date:string;endDate?:string;location:string;venue:string;url:string};
 function Icon({kind}:{kind:string}){
@@ -23,8 +23,8 @@ function Icon({kind}:{kind:string}){
  return <svg className="icon" viewBox="0 0 32 34" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{shapes[kind]||shapes.cube}</svg>;
 }
 function Link({ href = '', children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) {
- const external = /^https?:\/\//i.test(href) && new URL(href).origin !== window.location.origin;
- return <a {...props} href={href} {...(external ? {target:'_blank',rel:'noopener noreferrer'} : {})}>{children}</a>;
+ const opensNewTab = href === whatsapp || (/^https?:\/\//i.test(href) && new URL(href).origin !== window.location.origin);
+ return <a {...props} href={href} {...(opensNewTab ? {target:'_blank',rel:'noopener noreferrer'} : {})}>{children}</a>;
 }
 const faqGroups = [
  {title:'Attending an event', description:'Dates, RSVPs, costs, food and recordings', questions:[0,3,4,11,12,13]},
